@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}History | PillGuard AI{% endblock %}{% block content %}
+<div class="page-wrap"><div class="container"><span class="eyebrow">✦ Prediction History</span><h1 class="page-title">Prediction History</h1>
+<div class="glass-card"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>#</th><th>Image</th><th>Result</th><th>Confidence</th><th>Date & Time</th></tr></thead><tbody>
+{% if predictions %}{% for r in predictions %}<tr><td>{{ loop.index }}</td><td>{{ r['filename'] }}</td><td><span class="{% if r['result']=='Normal' %}badge-green{% else %}badge-red{% endif %}">{{ r['result'] }}</span></td><td>{{ r['confidence'] }}%</td><td>{{ r['created_at'] }}</td></tr>{% endfor %}
+{% else %}<tr><td colspan="5" class="text-center muted py-5">No predictions yet. Upload an image from the Prediction page.</td></tr>{% endif %}
+</tbody></table></div></div></div></div>{% endblock %}

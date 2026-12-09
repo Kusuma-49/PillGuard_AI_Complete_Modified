@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Dataset | PillGuard AI{% endblock %}
+{% block content %}
+<div class="page-wrap"><div class="container">
+  <span class="eyebrow">✦ Dataset</span>
+  <h1 class="page-title">Bulk Dataset Upload & Prediction</h1>
+  <p class="muted">Upload your pill dataset as one ZIP file. Every JPG, JPEG, PNG or WEBP image in the ZIP is analyzed, including images outside named class folders. The results below show the image, its predicted label, confidence, and source folder label.</p>
+  <div class="glass-card mb-4">
+    <form method="POST" enctype="multipart/form-data">
+      <input class="form-control mb-3" type="file" name="dataset_zip" accept=".zip" required>
+      <p class="muted small">For large datasets (including thousands of images), keep this browser tab open until processing finishes. Images are processed in batches.</p>
+      <button class="btn btn-main" type="submit">Upload ZIP & Analyze All Images</button>
+    </form>
+  </div>
+  {% if stats %}
+  <div class="row g-3 mb-4">
+    {% for a,b,c in [('Total Images',stats.total,'Images found'),('Normal folder',stats.normal,'Source class'),('Defect folders',stats.defective,'Source class'),('Other / Unknown',stats.other,'Still analyzed by AI')] %}
+    <div class="col-md-3"><div class="metric"><span>{{a}}</span><strong>{{b}}</strong><small>{{c}}</small></div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if analysis %}
+  <div class="glass-card mb-4">
+    <h4>Bulk Prediction Summary</h4>
+    <div class="row g-3 mt-1">
+      <div class="col-6 col-md-2"><div class="metric"><span>Images analyzed</span><strong>{{ analysis.processed }}</strong></div></div>
+      <div class="col-6 col-md-2"><div class="metric"><span>Predicted Normal</span><strong>{{ analysis.predicted_normal }}</strong></div></div>
+      <div class="col-6 col-md-2"><div class="metric"><span>Predicted Defective</span><strong>{{ analysis.predicted_defective }}</strong></div></div>
+      <div class="col-6 col-md-2"><div class="metric"><span>Errors</span><strong>{{ analysis.errors }}</strong></div></div>
+      <div class="col-6 col-md-2"><div class="metric"><span>Unknown source labels</span><strong>{{ analysis.unknown_labels|default(0) }}</strong></div></div>
+    </div>
+    <p class="mt-3 mb-1">Images with a prediction: <b>{{ analysis.predicted_normal + analysis.predicted_defective }}</b> of {{ analysis.total }}</p>
+    {% if report_available %}<a class="btn btn-main mt-2" href="{{ url_for('dataset_report') }}">Download CSV Prediction Report</a>{% endif %}
+  </div>
+  {% endif %}
+  {% if result_rows %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div><h3 class="mb-1">Image-by-image predictions</h3><p class="muted mb-0">Showing page {{ gallery.page }} of {{ gallery.total_pages }} · {{ gallery.total }} images total · {{ gallery.per_page }} per page</p></div>
+  </div>
+  <div class="row g-3 mb-4">
+    {% for item in result_rows %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="glass-card h-100 p-3">
+        {% if item.status == 'OK' %}
+          <img src="{{ item.image_url }}" alt="Pill image {{ item.filename }}" loading="lazy" style="width:100%;height:180px;object-fit:contain;border-radius:10px;background:#fff;padding:6px;">
+          <div class="mt-2"><span class="badge {% if item.predicted_result == 'Normal' %}bg-success{% else %}bg-danger{% endif %}">{{ item.predicted_result }}</span></div>
+          <p class="small mb-1 mt-2"><b>Confidence:</b> {{ item.confidence_percent }}%</p>
+          <p class="small mb-1"><b>Folder label:</b> {{ item.actual_folder_label }}</p>
+          <p class="small text-break muted mb-0" title="{{ item.filename }}">{{ item.filename }}</p>
+        {% else %}
+          <div class="p-4 text-center"><b>Could not predict</b><p class="small text-break">{{ item.error }}</p></div>
+          <p class="small text-break">{{ item.filename }}</p>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% if gallery.total_pages > 1 %}
+  <nav class="d-flex justify-content-center gap-2 flex-wrap mb-4" aria-label="Image results pages">
+    {% if gallery.page > 1 %}<a class="btn btn-outline-secondary" href="{{ url_for('dataset', page=gallery.page-1) }}">Previous</a>{% endif %}
+    <span class="btn btn-light disabled">Page {{ gallery.page }} / {{ gallery.total_pages }}</span>
+    {% if gallery.page < gallery.total_pages %}<a class="btn btn-outline-secondary" href="{{ url_for('dataset', page=gallery.page+1) }}">Next</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% endif %}
+  <div class="glass-card"><h4>Dataset Structure</h4><pre class="mb-0">Train.pill.big.zip
+└── Train.pill.big-1/
+    ├── normal/
+    ├── defect all/
+    └── defect-sample/</pre><p class="muted mt-3 mb-0">The folder label is read from a parent folder named normal, defect, defective, defect all or defect-sample. Images without one of those folders are still analyzed and shown as Unknown. The predicted label is the AI model's result; it may differ from the folder label. This is an AI screening result, not a guarantee of 100% accuracy. Validate the model on a separate correctly labelled test set before using it for quality-control decisions.</p></div>
+</div></div>
+{% endblock %}

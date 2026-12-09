@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}About | PillGuard AI{% endblock %}{% block content %}
+<div class="page-wrap"><div class="container"><span class="eyebrow">✦ About Our Project</span>
+<h1 class="page-title">AI-Based Pill Defect<br><span>Detection System</span></h1><div class="row g-4 align-items-center">
+<div class="col-lg-7"><div class="glass-card"><p>This project uses deep learning to classify pill images into <b>Normal</b> or <b>Defective</b>.</p>
+<p>The planned model pipeline uses <b>EfficientNetB3</b> with image preprocessing and binary classification.</p><h5>Key Technologies</h5>
+<div class="tech-list"><span>🐍 Python</span><span>🍃 Flask</span><span>🧠 TensorFlow</span><span>🔷 EfficientNetB3</span><span>🌐 HTML/CSS/Bootstrap</span></div></div></div>
+<div class="col-lg-5"><div class="about-visual"><div class="big-pill"></div><div class="lens">⌕</div></div></div></div>
+<div class="process-card mt-5"><h4>How it Works?</h4><div class="process-row">
+<div><b>1</b><strong>Input Image</strong><small>Upload pill photo</small></div><i>→</i><div><b>2</b><strong>Preprocessing</strong><small>Resize & normalize</small></div><i>→</i>
+<div><b>3</b><strong>Deep Learning</strong><small>EfficientNetB3</small></div><i>→</i><div><b>4</b><strong>Result</strong><small>Normal / Defective</small></div></div></div>
+</div></div>{% endblock %}

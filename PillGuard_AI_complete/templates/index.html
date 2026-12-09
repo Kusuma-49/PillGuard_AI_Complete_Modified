@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Home | PillGuard AI{% endblock %}{% block content %}
+<section class="hero"><div class="container"><div class="row align-items-center g-5">
+<div class="col-lg-6"><span class="eyebrow">✦ AI for safer medicines</span>
+<h1>AI-Based <span>Pill Defect</span> Detection System</h1>
+<p class="lead">Using Deep Learning to identify defective pills and support safer, faster quality inspection.</p>
+<a href="/predict" class="btn btn-main">Get Started →</a> <a href="/about" class="btn btn-soft">Learn More</a>
+<div class="mini-trust"><span>✓ Normal</span><span>× Defective</span><span>⚡ Fast Analysis</span></div></div>
+<div class="col-lg-6"><div class="pill-scene"><div class="pill pill-a"></div><div class="pill pill-b"></div><div class="pill pill-c"></div>
+<div class="scan-ring"></div><div class="quality-tag normal">✓ Normal</div><div class="quality-tag defect">× Defective</div><div class="scan-label">AI Inspection</div></div></div>
+</div></div></section>
+<section class="container py-5"><div class="section-heading text-center"><span class="eyebrow">Why PillGuard?</span><h2>Smarter pill quality inspection</h2></div>
+<div class="row g-4 mt-2">{% for icon,title,text in [('⚙','AI Powered','Deep learning based visual classification.'),('⚡','Fast Detection','Analyze an uploaded pill image quickly.'),('🛡','Safe & Reliable','Designed to support medicine quality checks.'),('◎','Easy to Use','Simple interface for image-based inspection.')] %}
+<div class="col-md-3"><div class="feature-card"><div class="icon">{{icon}}</div><h5>{{title}}</h5><p>{{text}}</p></div></div>{% endfor %}</div></section>
+<section class="container pb-5"><div class="stats-strip"><div><strong>EfficientNetB3</strong><span>Deep Learning Model</span></div><div><strong>2 Classes</strong><span>Normal / Defective</span></div><div><strong>Image Based</strong><span>Quality Inspection</span></div><div><strong>Flask</strong><span>Web Backend</span></div></div></section>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Prediction | PillGuard AI{% endblock %}
+{% block content %}
+<div class="page-wrap">
+  <div class="container">
+    <span class="eyebrow">✦ Make a Prediction</span>
+    <h1 class="page-title">Upload Pill Image</h1>
+    <p class="muted">Choose one or more clear pill images and let the trained AI model analyze them.</p>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="glass-card">
+          <form method="POST" enctype="multipart/form-data">
+            <label class="upload-zone" id="dropZone">
+              <div class="upload-icon">☁</div>
+              <h5>Drag & drop images here</h5>
+              <p>or</p>
+              <span class="btn btn-main">Choose File(s)</span>
+              <small>Supported: JPG, JPEG, PNG, WEBP</small>
+              <input type="file" name="images" id="imageInput" accept="image/*" multiple hidden required>
+            </label>
+
+            <div id="fileList" class="mt-3"></div>
+            <div class="preview-wrap" id="previewWrap">
+              <div class="preview-empty">Your image preview will appear here</div>
+            </div>
+
+            <button class="btn btn-main w-100 mt-3" type="submit">🔍 Analyze Pill Image(s)</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="glass-card how-card">
+          <h4>How it works</h4>
+          {% for n,t,s in [('1','Upload Image','Select a clear pill image.'),('2','Preprocessing','Resize to 300×300 and normalize pixels.'),('3','Deep Learning','EfficientNetB3 analyzes the image.'),('4','Result','Normal / Defective with confidence.')] %}
+          <div class="step"><b>{{n}}</b><div><strong>{{t}}</strong><small>{{s}}</small></div></div>
+          {% endfor %}
+        </div>
+        <div class="model-note mt-3">✓ Trained EfficientNetB3 model connected</div>
+      </div>
+    </div>
+
+    {% if results %}
+    <div class="mt-5">
+      <span class="eyebrow">✦ AI Results</span>
+      <h2 class="page-title" style="font-size:2rem">Prediction Results</h2>
+      <div class="row g-4">
+        {% for item in results %}
+        <div class="col-md-6">
+          <div class="glass-card result-card">
+            <img class="result-image" src="{{ url_for('static', filename='uploads/' ~ item.filename) }}" alt="Pill image">
+            <h5 class="mt-3">{{ item.filename }}</h5>
+            {% if item.error %}
+              <div class="alert alert-danger">{{ item.error }}</div>
+            {% else %}
+              <div class="result-badge {% if item.result == 'Defective' %}defective{% else %}normal{% endif %}">{{ item.result }}</div>
+              <div class="confidence">Confidence: <strong>{{ item.confidence }}%</strong></div>
+              <div class="probabilities">
+                <span>Normal: {{ item.normal_probability }}%</span>
+                <span>Defective: {{ item.defect_probability }}%</span>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Signup | PillGuard AI{% endblock %}{% block content %}
+<div class="auth-page"><div class="auth-card"><div class="auth-logo">💊 <b>PillGuard AI</b></div><h2>Create Account</h2><p>Join PillGuard AI.</p>
+<form method="POST"><input class="form-control" name="name" placeholder="👤 Full Name" required><input class="form-control" name="username" placeholder="◎ Username" required>
+<input class="form-control" name="email" type="email" placeholder="✉ Email" required><input class="form-control" type="password" name="password" placeholder="🔒 Password" required>
+<button class="btn btn-main w-100">Sign Up</button></form><div class="auth-link">Already have an account? <a href="/login">Login</a></div></div></div>{% endblock %}

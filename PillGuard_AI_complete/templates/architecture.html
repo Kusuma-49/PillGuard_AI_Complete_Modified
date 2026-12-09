@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Architecture | PillGuard AI{% endblock %}{% block content %}
+<div class="page-wrap"><div class="container"><span class="eyebrow">✦ System Design</span><h1 class="page-title">System Architecture</h1>
+<p class="muted">End-to-end architecture of the PillGuard AI defect detection system.</p>
+<div class="glass-card architecture-card"><img src="{{url_for('static',filename='images/architecture_diagram.png')}}" class="architecture-img" alt="PillGuard AI system architecture"></div>
+<div class="row g-3 mt-3">{% for n,t,d in [('01','Frontend','HTML, CSS, Bootstrap, JavaScript'),('02','Flask Backend','Routing, uploads and API layer'),('03','Deep Learning','EfficientNetB3 classifier'),('04','Output','Normal / Defective + confidence')] %}
+<div class="col-md-3"><div class="arch-mini"><b>{{n}}</b><h5>{{t}}</h5><p>{{d}}</p></div></div>{% endfor %}</div></div></div>{% endblock %}
